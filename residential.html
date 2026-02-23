@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Residential</title>
+    <link rel="stylesheet" href="assets/css/animate.min.css">
+    <link rel="stylesheet" href="assets/css/bootstrap-grid.min.css">
+    <link rel="stylesheet" href="assets/css/font.css">
+    <link rel="stylesheet" href="assets/css/formalize.css">
+    <link rel="stylesheet" href="assets/css/normalize.css">
+    <link rel="stylesheet" href="assets/css/lity.min.css">
+    <link rel="stylesheet" href="assets/css/swiper-bundle.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/font.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+        integrity="sha512-1ycn6IcaQQ40/MKBW2W4Rhis/DbILU74C1vSrLJxCq57o941Ym01SwNsOMqvEBFlcgUa6xLiPY/NS5R+E6ztJQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="assets/css/main.css">
+</head>
+
+<body>
+    <svg hidden="">
+        <symbol id="icon-plus" viewBox="0 0 24 24">
+            <path d="M24 10h-10v-10h-4v10h-10v4h10v10h4v-10h10z"></path>
+        </symbol>
+        <symbol id="icon-minus" viewBox="0 0 24 24">
+            <path d="M0 10h24v4h-24z"></path>
+        </symbol>
+        <symbol id="icon-arrow-left" viewBox="0 0 24 24">
+            <path d="M16.67 0l2.83 2.829-9.339 9.175 9.339 9.167-2.83 2.829-12.17-11.996z"></path>
+        </symbol>
+        <symbol id="icon-arrow-right" viewBox="0 0 24 24">
+            <path d="M7.33 24l-2.83-2.829 9.339-9.175-9.339-9.167 2.83-2.829 12.17 11.996z"></path>
+        </symbol>
+        <symbol id="icon-home" viewBox="0 0 24 24">
+            <path d="M21 13v10h-6v-6h-6v6h-6v-10h-3l12-12 12 12h-3zm-1-5.907v-5.093h-3v2.093l3 3z"></path>
+        </symbol>
+        <symbol id="icon-search" viewBox="0 0 24 24">
+            <path
+                d="M23.809 21.646l-6.205-6.205c1.167-1.605 1.857-3.579 1.857-5.711 0-5.365-4.365-9.73-9.731-9.73-5.365 0-9.73 4.365-9.73 9.73 0 5.366 4.365 9.73 9.73 9.73 2.034 0 3.923-.627 5.487-1.698l6.238 6.238 2.354-2.354zm-20.955-11.916c0-3.792 3.085-6.877 6.877-6.877s6.877 3.085 6.877 6.877-3.085 6.877-6.877 6.877c-3.793 0-6.877-3.085-6.877-6.877z">
+            </path>
+        </symbol>
+        <symbol id="icon-close" viewBox="0 0 24 24">
+            <path
+                d="M23.954 21.03l-9.184-9.095 9.092-9.174-2.832-2.807-9.09 9.179-9.176-9.088-2.81 2.81 9.186 9.105-9.095 9.184 2.81 2.81 9.112-9.192 9.18 9.1z">
+            </path>
+        </symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24">
+            <path
+                d="M0 3v18h24v-18h-24zm21.518 2l-9.518 7.713-9.518-7.713h19.036zm-19.518 14v-11.817l10 8.104 10-8.104v11.817h-20z">
+            </path>
+        </symbol>
+        <symbol id="icon-fax" viewBox="0 0 24 24">
+            <path
+                d="M13.693 10.812l1.306 2.452-.928.492c-2.506 1.238-6.783-6.771-4.346-8.141l.936-.499 1.307 2.455-.926.493c-.734.427.974 3.633 1.727 3.238l.924-.49zm10.307.188v12h-24v-12h4v-10h10.328c1.538 0 5.672 4.852 5.672 6.031v3.969h4zm-18 5h12v-8.396c0-1.338-2.281-1.494-3.25-1.229.453-.813.305-3.375-1.082-3.375h-7.668v13zm16-3h-2v5h-16v-5h-2v8h20v-8z">
+            </path>
+        </symbol>
+        <symbol id="icon-phone" viewBox="0 0 24 24">
+            <path
+                d="M20 22.621l-3.521-6.795c-.008.004-1.974.97-2.064 1.011-2.24 1.086-6.799-7.82-4.609-8.994l2.083-1.026-3.493-6.817-2.106 1.039c-7.202 3.755 4.233 25.982 11.6 22.615.121-.055 2.102-1.029 2.11-1.033z">
+            </path>
+        </symbol>
+        <symbol id="icon-call" viewBox="0 0 121.31 121.31">
+            <path
+                d="M78.62 98.67a29.59 29.59 0 01-12.93-4.18c-6.7-4-12.24-9.41-17.51-15.1-4.91-5.31-9.9-10.56-14-16.59C31 58 28.34 53 27.39 47.23 25.84 37.92 30 30.51 38.1 26a5.3 5.3 0 015.72.38A21.75 21.75 0 0152.66 37a4.26 4.26 0 01-.66 4.41c-1.78 2.36-3.57 4.72-5.28 7.14-1.44 2-1.37 3.24 0 5.29a115.11 115.11 0 0019 21.66c1.2 1 2.5 2 3.76 3a3.55 3.55 0 004.35.26c2.46-1.5 5-2.93 7.36-4.51a5.13 5.13 0 015.88-.15 22.13 22.13 0 019.27 9.78 5.18 5.18 0 01-.44 5.41c-4.07 5.79-9.5 9.29-17.28 9.38z"
+                transform="translate(-1.35 -1.35)"></path>
+            <path
+                d="M62 9.35A52.65 52.65 0 119.35 62 52.71 52.71 0 0162 9.35m0-8A60.65 60.65 0 10122.65 62 60.64 60.64 0 0062 1.35z"
+                transform="translate(-1.35 -1.35)"></path>
+        </symbol>
+        <symbol id="icon-message" viewBox="0 0 121.43 121.64">
+            <path
+                d="M61.89 2.72a58.48 58.48 0 00-36.62 12.85C7.82 29.47.7 48 3.3 70.12a56 56 0 0012 28.42c.7.9 1.34 2.66.94 3.5-2.13 4.39-4.88 8.37-9.3 10.83-1.94 1.13-3.64 2.37-3.12 4.9.59 2.82 2.8 3.24 5.23 3.38.74 0 1.48.06 2.21.06A33.88 33.88 0 0031.05 115a3.42 3.42 0 012-.74 4.38 4.38 0 011.91.54 58.57 58.57 0 0026.27 6.44h1.7c.57 0 1.28-.06 1.91-.11 24.1-1.84 41.51-13.67 51.39-35.64a59.08 59.08 0 00-13-66.17 60 60 0 00-41.34-16.6zM11.6 117.9c-1 0-2-.05-3-.14-.51-.05-1-.18-1.53-.27l-.25-.62c5.87-3.07 9.52-8.07 12.55-13.7a4.29 4.29 0 00-.55-5.42A57.41 57.41 0 016.61 71.16C1.54 43.32 19.44 15.27 46.93 8.09a60.21 60.21 0 0115.13-2 55.07 55.07 0 0153.09 39.15c6.18 19.73 2.32 38-11.37 53.7-11.3 12.92-25.48 19-41.84 19-2.22 0-4.47-.11-6.77-.34a46.78 46.78 0 01-19.68-6.27 5.38 5.38 0 00-2.75-.88 5.67 5.67 0 00-3.35 1.35 29.2 29.2 0 01-17.79 6z"
+                transform="translate(-1.28 -1.14)"></path>
+            <path
+                d="M61.94 1.14a60.14 60.14 0 00-37.61 13.25C6.68 28.46-.89 47.27 1.81 70.29a57.58 57.58 0 0012.27 29.18 4.16 4.16 0 01.77 1.92c-2.46 5.06-5.13 8.2-8.68 10.17-1.39.78-4.63 2.58-3.82 6.52.88 4.25 4.76 4.46 6.62 4.57q1.13.06 2.25.06a35.46 35.46 0 0020.68-6.44 2 2 0 011.15-.47 2.89 2.89 0 011.23.39 60.49 60.49 0 0027 6.59h2.3c.46 0 .91 0 1.37-.08 24.88-1.89 42.59-14.18 52.64-36.52a60.61 60.61 0 00-13.36-67.87A61.33 61.33 0 0061.94 1.14zM11.57 116.4h-1.14c5-3.55 8-8.44 10.21-12.5a5.76 5.76 0 00-.71-7.08A56.26 56.26 0 018.08 70.89C3.19 44 20.78 16.47 47.31 9.55A58.11 58.11 0 0162 7.64a53.71 53.71 0 0151.71 38.09c6.07 19.33 2.34 36.91-11.06 52.26-10.75 12.3-24.43 18.51-40.72 18.51q-3.24 0-6.62-.33a45.09 45.09 0 01-19.05-6.06 6.76 6.76 0 00-3.51-1.11 7.1 7.1 0 00-4.25 1.66 27.89 27.89 0 01-16.93 5.74zm-5.64 2.38a2.42 2.42 0 01-.64-1.31 3 3 0 01-.06-.4l.7 1.71z"
+                transform="translate(-1.28 -1.14)"></path>
+            <path
+                d="M86.55 41.85h-49.1a3.41 3.41 0 000 6.82h49.1a3.41 3.41 0 000-6.82zM86.55 58.59h-49.1a3.41 3.41 0 000 6.82h49.1a3.41 3.41 0 100-6.82zM86.55 75.33h-49.1a3.41 3.41 0 100 6.82h49.1a3.41 3.41 0 100-6.82z"
+                transform="translate(-1.28 -1.14)"></path>
+        </symbol>
+        <symbol id="icon-instagram" viewBox="0 0 24 24">
+            <path
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z">
+            </path>
+        </symbol>
+        <symbol id="icon-youtube" viewBox="0 0 24 24">
+            <path
+                d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z">
+            </path>
+        </symbol>
+        <symbol id="icon-facebook" viewBox="0 0 24 24">
+            <path
+                d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z">
+            </path>
+        </symbol>
+        <symbol id="icon-twitter" viewBox="0 0 24 24">
+            <path
+                d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z">
+            </path>
+        </symbol>
+        <symbol id="icon-google-plus" viewBox="0 0 24 24">
+            <path
+                d="M7 11v2.4h3.97c-.16 1.029-1.2 3.02-3.97 3.02-2.39 0-4.34-1.979-4.34-4.42 0-2.44 1.95-4.42 4.34-4.42 1.36 0 2.27.58 2.79 1.08l1.9-1.83c-1.22-1.14-2.8-1.83-4.69-1.83-3.87 0-7 3.13-7 7s3.13 7 7 7c4.04 0 6.721-2.84 6.721-6.84 0-.46-.051-.81-.111-1.16h-6.61zm0 0 17 2h-3v3h-2v-3h-3v-2h3v-3h2v3h3v2z"
+                fill-rule="evenodd" clip-rule="evenodd"></path>
+        </symbol>
+        <symbol id="icon-linkedin" viewBox="0 0 24 24">
+            <path
+                d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z">
+            </path>
+        </symbol>
+        <symbol id="icon-apple" viewBox="0 0 512.003 512.003">
+            <path
+                d="M351.98 0c-27.296 1.888-59.2 19.36-77.792 42.112-16.96 20.64-30.912 51.296-25.472 81.088 29.824.928 60.64-16.96 78.496-40.096 16.704-21.536 29.344-52 24.768-83.104z">
+            </path>
+            <path
+                d="M459.852 171.776c-26.208-32.864-63.04-51.936-97.824-51.936-45.92 0-65.344 21.984-97.248 21.984-32.896 0-57.888-21.92-97.6-21.92-39.008 0-80.544 23.84-106.88 64.608-37.024 57.408-30.688 165.344 29.312 257.28 21.472 32.896 50.144 69.888 87.648 70.208 33.376.32 42.784-21.408 88-21.632 45.216-.256 53.792 21.92 87.104 21.568 37.536-.288 67.776-41.28 89.248-74.176 15.392-23.584 21.12-35.456 33.056-62.08-86.816-33.056-100.736-156.512-14.816-203.904z">
+            </path>
+        </symbol>
+        <symbol id="icon-google-play" viewBox="0 0 512.086 512.086">
+            <path fill="#2196f3"
+                d="M281.963 245.846l-247.68 247.68c-11.84-11.2-18.24-26.56-18.24-43.2V61.846c0-16.96 6.72-32.32 18.88-43.84l247.04 227.84z">
+            </path>
+            <path fill="#ffc107"
+                d="M496.043 256.086c0 22.4-12.16 42.24-32.32 53.44l-70.4 39.04-87.36-80.64-24-22.08 92.48-92.48 89.28 49.28c20.16 11.2 32.32 31.04 32.32 53.44z">
+            </path>
+            <path fill="#4caf50"
+                d="M281.963 245.846L34.923 18.006c3.2-3.2 7.36-6.08 11.52-8.64 20.16-12.16 44.48-12.48 65.28-.96l262.72 144.96-92.48 92.48z">
+            </path>
+            <path fill="#f44336"
+                d="M393.323 348.566l-281.6 155.2c-9.92 5.76-21.12 8.32-32 8.32-11.52 0-23.04-2.88-33.28-9.28a58.212 58.212 0 01-12.16-9.28l247.68-247.68 24 22.08 87.36 80.64z">
+            </path>
+        </symbol>
+    </svg>
+    <header class="destkop">
+        <div class="header-bottom">
+            <div class="container">
+                <div class="header-bottom-wrapper">
+                    <a href="index.html" class="logo">
+                        <img src="assets/images/logo.svg" alt="">
+                    </a>
+                    <ul class="header-menu">
+                        <li class="toggle-menu"><a href="#">Who we’re<i class="bi bi-square-fill"></i></a>
+                            <ul class="sub-menu ">
+                                <div class="sub-menu-item container">
+                                    <ul>
+                                        <li><img src="assets/images/menu1.png" alt=""><a href="about.html"><i class="bi bi-square-fill"></i>Our History</a></li>
+                                        <li><img src="assets/images/menu2.png" alt=""><a href="values.html"><i class="bi bi-square-fill"></i>Our Values</a></li>
+                                        <li><img src="assets/images/menu3.png" alt=""><a href="policy.html"><i class="bi bi-square-fill"></i>Our Policy</a></li>
+                                        <li><img src="assets/images/menu4.png" alt=""><a href="references.html"><i class="bi bi-square-fill"></i>Our Partners & Customers</a></li>
+                                        <li><img src="assets/images/menu5.png" alt=""><a href="certificate.html"><i class="bi bi-square-fill"></i>Our Lisences & Certificates</a></li>
+                                        <li><img src="assets/images/menu6.png" alt=""><a href="membership.html"><i class="bi bi-square-fill"></i> Our memberships</a></li>
+                                        <li><img src="assets/images/catalog.png" alt=""><a href="catalog.html"><i class="bi bi-square-fill"></i>Catalog</a></li>
+                                        <li><img src="assets/images/menuu8.png" alt=""><a href="cv.html"><i class="bi bi-square-fill"></i>Career</a></li>
+                                    </ul>
+                                </div>
+                            </ul>
+                        </li>
+                        <li class="toggle-menu"><a href="#">Services<i class="bi bi-square-fill"></i></a>
+                            <ul class="sub-menu">
+                                <div class="sub-menu-item container">
+                                    <div class="policy">
+                                        <div class="container">
+                                            <div class="row">
+                                                <div class="col-md-3 policy-left">
+                                                    <nav>
+                                                        <ul class="websites filters">
+                                                            <li><a href="#sub-1" class="navLink active"><i class="bi bi-square-fill"></i>Engineering</a> </li>
+                                                            <li><a href="#sub-2" class="navLink"><i class="bi bi-square-fill"></i>Procurement</a> </li>
+                                                            <li><a href="#sub-3" class="navLink"><i class="bi bi-square-fill"></i>Construction</a> </li>
+                                                            <li><a href="#sub-4" class="navLink"><i class="bi bi-square-fill"></i>Engineering Project Management</a> </li>
+                                                            <li><a href="#sub-5" class="navLink"><i class="bi bi-square-fill"></i>Consulting</a> </li>
+                                                        </ul>
+                                                    </nav>
+                                                </div>
+                                                <div class="col-md-9 policy-right">
+                                                    <div class="categories">
+                                                        <ul id="sub-1" class="filter block">
+                                                            <div class="row">
+                                                                <div class="col-md-4">
+                                                                    <ul>
+                                                                        <li><a href="eng-manangament.html"><i class="bi bi-square-fill"></i>Engineering Project Management</a></li>
+                                                                        <li><a href="civil.html"><i class="bi bi-square-fill"></i>Civil & Structural Engineering</a></li>
+                                                                        <li><a href="water.html"><i class="bi bi-square-fill"></i>Water & Wastewater Treatment Engineering</a></li>
+                                                                        <li><a href="electricial.html"><i class="bi bi-square-fill"></i>Electrical & Telecommunication Engineering</a></li>
+                                                                        <li><a href="piping.html"><i class="bi bi-square-fill"></i>Piping & Instrumentation Engineering</a></li>
+                                                                    </ul>
+                                                                </div>
+                                                                <div class="col-md-4">
+                                                                    <ul>
+                                                                        <li><a href="pipeline.html"><i class="bi bi-square-fill"></i>Pipeline Engineering </a></li>
+                                                                        <li><a href="fire.html"><i class="bi bi-square-fill"></i>HVAC & Fire Protection Systems</a></li>
+                                                                        <li><a href="hse.html"><i class="bi bi-square-fill"></i>HSE engineering</a></li>
+                                                                        <li><a href="welding.html"><i class="bi bi-square-fill"></i>Welding Engineering</a></li>
+                                                                        <li><a href="lifting.html"><i class="bi bi-square-fill"></i>Lifting Engineering</a></li>
+                                                                    </ul>
+                                                                </div>
+                                                                <div class="col-md-4">
+                                                                    <ul>
+                                                                        <li><a href="geology.html"><i class="bi bi-square-fill"></i>Geology Engineering</a></li>
+                                                                        <li><a href="process.html"><i class="bi bi-square-fill"></i>Process Engineering</a></li>
+                                                                        <li><a href="geodetic.html"><i class="bi bi-square-fill"></i>Geodetic Engineering</a></li>
+                                                                        <li><a href="corrosion.html"><i class="bi bi-square-fill"></i>Corrosion Engineering</a></li>
+                                                                        <li><a href="pre.html"><i class="bi bi-square-fill"></i>Pre-commissioning</a></li>
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+                                                            <div class="all-btn">
+                                                                <a href="engines.html">Tümünü Görüntüle<i class="bi bi-arrow-up-right"></i></a>
+                                                            </div>
+                                
+                                                        </ul>
+                                                        <ul id="sub-2" class="filter">
+                                                            <div class="row">
+                                                                <div class="col-md-4">
+                                                                    <ul>
+                                                                        <li><a href="supplier.html"><i class="bi bi-square-fill"></i>Supplier management</a></li>
+                                                                        <li><a href="metariel.html"><i class="bi bi-square-fill"></i>Material and equipment procurement</a></li>
+                                                                        
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+                                                            <div class="all-btn">
+                                                                <a href="procurement.html">Tümünü Görüntüle<i class="bi bi-arrow-up-right"></i></a>
+                                                            </div>
+                                                        </ul>
+                                                        <ul id="sub-3" class="filter">
+                                                            <div class="row">
+                                                                <div class="col-md-4 mb">
+                                                                    <ul>
+                                                                        <li><a href="construaction-management.html"><i class="bi bi-square-fill"></i>Construction management</a></li>
+                                                                        <li><a href="industrial.html"><i class="bi bi-square-fill"></i>Industrial Construction</a>
+                                                                        <ul> 
+                                                                            <li class="subli"><a href="oil.html"><i class="bi bi-square-fill"></i>Oil & Gas</a></li>
+                                                                            <li class="subli"><a href="supply.html"><i class="bi bi-square-fill"></i>Water supply field</a></li>
+                                                                            <li class="subli"><a href="plants.html"><i class="bi bi-square-fill"></i>Plants & Factories</a></li>
+                                                                            <li class="subli"><a href="renewable.html"><i class="bi bi-square-fill"></i>Renewable</a></li>
+                                                                       </ul>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                                <div class="col-md-4 mb">
+                                                                    <ul>
+                                                                        <li><a href="civil-con.html"><i class="bi bi-square-fill"></i>Civil Construction</a>
+                                                                            <ul> 
+                                                                                <li class="subli"><a href="transportation.html"><i class="bi bi-square-fill"></i>Transportation infrastructure</a></li>
+                                                                                <li class="subli"><a href="residential.html"><i class="bi bi-square-fill"></i>Residential buildings</a></li>
+                                                                           </ul>
+                                                                            </li>
+                                                                        <li><a href="installation.html"><i class="bi bi-square-fill"></i>Installation</a></li>
+                                                                        <li><a href="maintenance.html"><i class="bi bi-square-fill"></i>Maintenance</a></li>
+                                                                        <li><a href="scaffolding.html"><i class="bi bi-square-fill"></i>Scaffolding</a></li>
+                                                                    </ul>
+                                                                </div>
+                                                                <div class="col-md-4 mb">
+                                                                    <ul>
+                                                                        <li><a href="painting.html"><i class="bi bi-square-fill"></i>Painting & Insulation</a></li>
+                                                                        <li><a href="mep.html"><i class="bi bi-square-fill"></i>MEP (Mechanical, Electrical, Plumbing)</a></li>
+                                                                        <li><a href="isolation.html"><i class="bi bi-square-fill"></i>Isolation Works</a></li>
+                                                                        <li><a href="rope.html"><i class="bi bi-square-fill"></i>Rope access services</a></li>
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+                                                            <div class="all-btn">
+                                                                <a href="construaction.html">Tümünü Görüntüle<i class="bi bi-arrow-up-right"></i></a>
+                                                            </div>
+                                                        </ul>
+                                                        <ul id="sub-4" class="filter">
+                                                            <div class="row">
+                                                                <div class="col-md-4 mb">
+                                                                    <ul>
+                                                                        <li><a href="project-management.html"><i class="bi bi-square-fill"></i>Project Engineering Management</a></li>
+                                                                        <li><a href="control.html"><i class="bi bi-square-fill"></i>Project control</a>
+                                                                        </li>
+                                                                    </ul>
+                                                                </div>
+                                                                <div class="col-md-4 mb">
+                                                                    <ul>
+                                                                        <li><a href="doc-en.html"><i class="bi bi-square-fill"></i>Engineering Management Documentation</a></li>
+                                                                        <li><a href="quality.html"><i class="bi bi-square-fill"></i>Quality management</a></li>
+                                                                    </ul>
+                                                                </div>
+                                            
+                                                            </div>
+                                                            <div class="all-btn">
+                                                                <a href="engineering.html">Tümünü Görüntüle<i class="bi bi-arrow-up-right"></i></a>
+                                                            </div>
+                                                        </ul>
+                                                        <ul id="sub-5" class="filter">
+                                                            <div class="row">
+                                                                <div class="col-md-4 mb">
+                                                                    <ul>
+                                                                        <li><a href="consulting.html"><i class="bi bi-square-fill"></i>Consulting</a></li>
+                                                                        
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+                                                            <div class="all-btn">
+                                                                <a href="consulting.html">Tümünü Görüntüle<i class="bi bi-arrow-up-right"></i></a>
+                                                            </div>
+                                                        </ul>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ul>
+                        </li>
+                        <li class="toggle-menu cntr"><a href="#">Project<i class="bi bi-square-fill"></i></a>
+                            <ul class="sub-menu ">
+                                <div class="sub-menu-item container">
+                                    <ul>
+                                        <li><img src="assets/images/menu7.png" alt=""><a href="ongoing.html"><i class="bi bi-square-fill"></i>Ongoing <div class="desc">HECOTEC IDC aims to provide world-class Engineering, Procurement and Construction services in the Regional and Global Market.</div></a></li>
+                                        <li><img src="assets/images/menu8.png" alt=""><a href="delivered.html"><i class="bi bi-square-fill"></i>Delivered <div class="desc">
+                                            HECOTEC IDC aims to provide world-class Engineering, Procurement and Construction services in the Regional and Global Market.
+                                        </div></a></li>
+                                        <li><img src="assets/images/menu9.png" alt=""><a href="team.html"><i class="bi bi-square-fill"></i>Projects our staff involved <div class="desc">
+                                            HECOTEC IDC aims to provide world-class Engineering, Procurement and Construction services in the Regional and Global Market.
+                                        </div></a></li>
+                                    </ul>
+                                </div>
+                                <div class="all-btn">
+                                    <a href="project.html">Tümünü Görüntüle<i class="bi bi-arrow-up-right"></i></a>
+                                </div>
+                            </ul>
+                        </li>
+                        <li><a href="blog.html">News</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                       
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+    </header>
+    <header class="mobile-menu">
+        <div class="container-fluid">
+            <div class="header-wrapper">
+                <div class="header-left">
+                    <a href="index.html">
+                        <img src="assets/images/mobile-logo.png" alt="">
+                    </a>
+                </div>
+                <div class="header-right">
+                    <input id="toggle" type="checkbox" name="toggle-check" onclick="selectOnlyThis(this)">
+
+                    <label for="toggle" class="hamburger">
+                        <div class="top-bun"></div>
+                        <div class="meat"></div>
+                        <div class="bottom-bun"></div>
+                    </label>
+
+                    <div class="nav">
+                        <div class="nav-wrapper">
+                            <nav>
+                                <div class="nav-top">
+                                    <img src="assets/images/mobile-logo.png" alt="">
+                                </div>
+                                <ul class="mobil-w" id="mobil-w">
+                                    <li class="menu-item-has-children">
+                                        <a href="#">Home</a>
+                                    </li>
+                                    <li class="menu-item-has-children mesmo">
+                                        <a href="#">Who we’re</a>
+                                        <ul class="mobile-sub-menu">
+                                            <li><a href="about.html"><i class="bi bi-square-fill"></i>Our History</a></li>
+                                            <li><a href="values.html"><i class="bi bi-square-fill"></i>Our Values</a></li>
+                                            <li><a href="policy.html"><i class="bi bi-square-fill"></i>Our Policy</a></li>
+                                            <li><a href="references.html"><i class="bi bi-square-fill"></i>Our Partners & Customers</a></li>
+                                            <li><a href="certificate.html"><i class="bi bi-square-fill"></i>Our Lisences & Certificates</a></li>
+                                            <li><a href="membership.html"><i class="bi bi-square-fill"></i> Our memberships</a></li> 
+     
+                                        </ul>
+                                    </li>
+                                    <li class="menu-item-has-children mesmo">
+                                        <a href="#">Services</a>
+                                        <ul class="mobile-sub-menu">
+                                            <li><a href="engineering.html"><i class="bi bi-square-fill"></i>Engineering</a> </li>
+                                            <li><a href="procurement.html"><i class="bi bi-square-fill"></i>Procurement</a> </li>
+                                            <li><a href="construaction.html"><i class="bi bi-square-fill"></i>Construction</a> </li>
+                                            <li><a href="project-management.html"><i class="bi bi-square-fill"></i>Engineering Project Management</a> </li>
+                                            <li><a href="consulting.html"><i class="bi bi-square-fill"></i>Consulting</a> </li>
+                                        </ul>
+                                    </li>
+                                    <li class="menu-item-has-children mesmo">
+                                        <a href="#">Project</a>
+                                        <ul class="mobile-sub-menu">
+                                            <li><a href="ongoing.html"><i class="bi bi-square-fill"></i>Ongoing</a></li>
+                                            <li><a href="delivered.html"><i class="bi bi-square-fill"></i>Delivered </a></li>
+                                            <li><a href="project.html"><i class="bi bi-square-fill"></i>Projects our staff involved </a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="menu-item-has-children">
+                                        <a href="blog.html">News</a>
+                                    </li>
+                                    <li class="menu-item-has-children">
+                                        <a href="contact.html">Contact</a>
+                                    </li>
+                                
+                                </ul>
+                                <div class="nav-bottom">
+                                    <ul class="social">
+                                        <li>
+                                            <a href="Facebook"><i class="bi bi-facebook"></i></a>
+                                        </li>
+                                        <li>
+                                            <a href="Twitter"><i class="bi bi-twitter"></i></a>
+                                        </li>
+                                        <li>
+                                            <a href="İnsagram"><i class="bi bi-instagram"></i></a>
+                                        </li>
+                                        <li>
+                                            <a href="Youtube"><i class="bi bi-youtube"></i></a>
+                                        </li>
+                                    </ul>
+                                    <div class="languagewrapper">
+                                        <div class="languagemenu">
+                                            <a href="./en/"><img src="assets/images/en.svg" alt="English" class="flag"></a>
+                                            <a href="./aze/"><img src="assets/images/azer.svg" alt="Azer" class="flag"></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </nav>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </header>
+    <section class="bread-slider">
+        <figure>
+            <img src="assets/images/resi.png" alt="">
+        </figure>
+    </section>
+    <section class="service-detail p10">
+        <div class="container">
+            <div class="wrapper mb">
+                <div class="smalltitle ">
+                    Residential Buildings
+                </div>
+                <ul class="service-list">
+                    <li> Ground Water Exploration </li>
+                    <li> Ground Water Monitoring</li>
+                    <li> Flooding Precaution Activities</li>
+                    <li> Mineral and Thermal Water Exploration</li>
+                    <li> Water Well Drilling, Maintenance and Restoration</li>
+                    <li> Well Washing and Disinfection</li>
+                    <li> Hydrogeological Drilling supervision</li>
+                    <li> Hydraulic pumping tests (long term and short term)</li>
+                    <li> Group Pumping Test and Monitoring Water Well Network</li>
+                    <li> Inside Video diagnostic of the Water Wells</li>
+                    <li> Construction of the Water Treatment Plants (pumps, vessels, piping, pipeline etc.)</li>
+                    <li> Construction of the Water Distribution Networks</li>
+                </ul>
+            </div>
+        </div>
+
+    </section>
+    <section id="gallery">
+        <div class="container">
+            <div id="image-gallery">
+                <div class="row">
+                    <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12 image">
+                        <div class="img-wrapper">
+                            <a href="assets/images/gallery1.png"><img src="assets/images/gallery1.png"
+                                    class="img-responsive"></a>
+                            <div class="img-overlay" style="opacity: 1;">
+                                <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12 image">
+                        <div class="img-wrapper">
+                            <a href="assets/images/gallery3.png"><img src="assets/images/gallery3.png"
+                                    class="img-responsive"></a>
+                            <div class="img-overlay">
+                                <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12 image">
+                        <div class="img-wrapper">
+                            <a href="assets/images/gallery4.png"><img src="assets/images/gallery4.png"
+                                    class="img-responsive"></a>
+                            <div class="img-overlay">
+                                <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12 image">
+                        <div class="img-wrapper">
+                            <a href="assets/images/gallery1.png"><img src="assets/images/gallery1.png"
+                                    class="img-responsive"></a>
+                            <div class="img-overlay" style="opacity: 0;">
+                                <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12 image">
+                        <div class="img-wrapper">
+                            <a href="assets/images/gallery3.png"><img src="assets/images/gallery3.png"
+                                    class="img-responsive"></a>
+                            <div class="img-overlay">
+                                <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12 image">
+                        <div class="img-wrapper">
+                            <a href="assets/images/gallery4.png"><img src="assets/images/gallery4.png"
+                                    class="img-responsive"></a>
+                            <div class="img-overlay">
+                                <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- End row -->
+            </div><!-- End image gallery -->
+        </div><!-- End container -->
+        <div id="overlay" style="display: none;">
+            <div id="prevButton"><i class="fa fa-chevron-left"></i></div><img>
+            <div id="nextButton"><i class="fa fa-chevron-right"></i></div>
+            <div id="exitButton"><i class="fa fa-times"></i></div>
+        </div>
+    </section>
+    <footer class="footer-destkop">
+        <div class="container p10">
+            <div class="row">
+                <div class="col-md-3  mb">
+                    <div class="item">
+                        <div class="logo">
+                            <img src="assets/images/logo.svg" alt="">
+                        </div>
+                        <div class="desc">
+                            HECOTEC IDC aims to provide world-class Engineering, Procurement and Construction services
+                            in the Regional and Global Market.
+                        </div>
+                        <ul class="social">
+                            <li><a href=""><i class="bi bi-linkedin"></i></a></li>
+                            <li><a href=""><i class="bi bi-facebook"></i></a></li>
+                            <li><a href=""><i class="bi bi-twitter"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-2  mb">
+                    <div class="item ">
+                        <div class="title">Who we’re</div>
+                        <ul class="footer-menu">
+                            <li><a href="">Our History</a></li>
+                            <li><a href="">Our Values</a></li>
+                            <li><a href="">Our Policy</a></li>
+                            <li><a href="">Our Partners & Customers</a></li>
+                            <li><a href="">Our Lisences & Certificates</a></li>
+                            <li><a href="">Our Memberships</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-2  mb">
+                    <div class="item ">
+                        <div class="title">Services</div>
+                        <ul class="footer-menu">
+                            <li><a href="">Engineering</a></li>
+                            <li><a href="">Procurement</a></li>
+                            <li><a href="">Construction</a></li>
+                            <li><a href="">Management</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-2  mb">
+                    <div class="item ">
+                        <div class="title">Projects</div>
+                        <ul class="footer-menu">
+                            <li><a href="">Ongoing</a></li>
+                            <li><a href="">Delivered</a></li>
+                            <li><a href="">Projects Our Staff Worked</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-2  mb">
+                    <div class="item ">
+                        <div class="title">Contact</div>
+                        <ul class="footer-menu">
+                            <li><a href="index.html"><i class="bi bi-house-fill"></i>379 5th Ave New York, NYC
+                                    10018yfa</a></li>
+                            <li><a href="tel:(+1) 96 716 6879"><i class="bi bi-telephone-fill"></i>(+1) 96 716 6879</a>
+                            </li>
+                            <li><a href="mailto:info@loremıpsun.com.tr"><i
+                                        class="bi bi-envelope"></i>contact@site.com</a></li>
+                            <li><a href=""><i class="bi bi-clock"></i>Mon-Fri 09:00 - 17:00 </a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="wrapper">
+                    <div class="copy">Copyright by <b>hecotec</b>. All rights reserved.</div>
+                   
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/jquery-3.6.0.min.js"></script>
+    <script src="assets/js/lity.min.js"></script>
+    <script src="assets/js/swiper-bundle.min.js"></script>
+    <script src="assets/js/wow.min.js"></script>
+    <script src="assets/js/particle.js"></script>
+    <script src="http://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script> <!-- stats.js lib -->
+    <script src="assets/js/main.js"></script>
+
+</body>
